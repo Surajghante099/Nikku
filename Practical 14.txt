@@ -1,0 +1,55 @@
+Practical 14
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create product table
+CREATE TABLE product (
+   product_id INT PRIMARY KEY,
+   product_name VARCHAR(50),
+   supplier_name VARCHAR(50),
+   unit_price DECIMAL(10,2)
+);
+
+-- Create product_price_history table
+CREATE TABLE product_price_history (
+   product_id INT,
+   product_name VARCHAR(50),
+   supplier_name VARCHAR(50),
+   unit_price DECIMAL(10,2)
+);
+
+-- Insert values into product table
+INSERT INTO product VALUES (101,'Keyboard','HP',1500);
+INSERT INTO product VALUES (102,'Mouse','Dell',800);
+INSERT INTO product VALUES (103,'Monitor','Samsung',12000);
+
+-- Create Trigger
+DELIMITER $$
+
+CREATE TRIGGER trg_price_update
+AFTER UPDATE ON product
+FOR EACH ROW
+BEGIN
+   IF OLD.unit_price <> NEW.unit_price THEN
+      INSERT INTO product_price_history
+      VALUES (
+         OLD.product_id,
+         OLD.product_name,
+         OLD.supplier_name,
+         OLD.unit_price
+      );
+   END IF;
+END$$
+
+DELIMITER ;
+
+-- Example Update
+UPDATE product
+SET unit_price = 1700
+WHERE product_id = 101;
+
+-- Display History Table
+SELECT * FROM product_price_history;

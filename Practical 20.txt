@@ -1,0 +1,36 @@
+Practical 20
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Function to check Odd or Even
+DELIMITER $$
+
+CREATE FUNCTION CheckOddEven(n INT)
+RETURNS VARCHAR(10)
+DETERMINISTIC
+BEGIN
+   IF n % 2 = 0 THEN
+      RETURN 'Even';
+   ELSE
+      RETURN 'Odd';
+   END IF;
+END$$
+
+DELIMITER ;
+
+-- Procedure to display result
+DELIMITER $$
+
+CREATE PROCEDURE FindOddEven(IN num INT)
+BEGIN
+   SELECT num AS Number,
+          CheckOddEven(num) AS Result;
+END$$
+
+DELIMITER ;
+
+-- Call Procedure
+CALL FindOddEven(25);
+CALL FindOddEven(18);

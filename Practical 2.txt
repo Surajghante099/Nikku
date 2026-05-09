@@ -1,0 +1,41 @@
+Practical 2
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE STUDENT (
+   Regd_No VARCHAR(10) PRIMARY KEY,
+   Name VARCHAR(50),
+   Branch VARCHAR(20)
+);
+
+INSERT INTO STUDENT VALUES ('0001','Ram','CSE');
+INSERT INTO STUDENT VALUES ('0002','Hari','MECH');
+INSERT INTO STUDENT VALUES ('0003','Pradeep','EEE');
+INSERT INTO STUDENT VALUES ('0004','Deepak','ETC');
+
+-- 1) Delete record of Ram
+DELETE FROM STUDENT
+WHERE Name='Ram';
+
+-- 2) Show all records whose name starts with R
+SELECT * FROM STUDENT
+WHERE Name LIKE 'R%';
+
+-- 3) Update Name of Pradeep to Pradeep Kumar
+UPDATE STUDENT
+SET Name='Pradeep Kumar'
+WHERE Name='Pradeep';
+
+-- 4) Add Address column and update all address
+ALTER TABLE STUDENT
+ADD Address VARCHAR(100);
+
+UPDATE STUDENT
+SET Address='Pune';
+
+-- 5) Find total registration count of each branch
+SELECT Branch, COUNT(*) AS Total_Count
+FROM STUDENT
+GROUP BY Branch;

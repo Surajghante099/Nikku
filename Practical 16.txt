@@ -1,0 +1,71 @@
+Practical 16
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- 1) Procedure to find maximum from three numbers
+DELIMITER $$
+
+CREATE PROCEDURE FindMax(
+   IN a INT,
+   IN b INT,
+   IN c INT
+)
+BEGIN
+   DECLARE max_no INT;
+
+   SET max_no = a;
+
+   IF b > max_no THEN
+      SET max_no = b;
+   END IF;
+
+   IF c > max_no THEN
+      SET max_no = c;
+   END IF;
+
+   SELECT max_no AS Maximum_Number;
+END$$
+
+DELIMITER ;
+
+-- Call Procedure
+CALL FindMax(10,25,15);
+
+
+-- 2) Create studentdata table
+CREATE TABLE studentdata(
+   mark1 INT,
+   mark2 INT,
+   mark3 INT,
+   mark4 INT,
+   name_of_student VARCHAR(50)
+);
+
+-- Insert values
+INSERT INTO studentdata VALUES (80,75,90,85,'Ram');
+INSERT INTO studentdata VALUES (70,65,60,75,'Hari');
+INSERT INTO studentdata VALUES (88,92,84,90,'Pradeep');
+
+-- Function to calculate average marks
+DELIMITER $$
+
+CREATE FUNCTION AvgMarks(
+   m1 INT,
+   m2 INT,
+   m3 INT,
+   m4 INT
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+   RETURN (m1+m2+m3+m4)/4;
+END$$
+
+DELIMITER ;
+
+-- List average marks of each student
+SELECT name_of_student,
+AvgMarks(mark1,mark2,mark3,mark4) AS Average_Marks
+FROM studentdata;

@@ -1,0 +1,51 @@
+Practical 11
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE Employee(
+   Employee_Id INT PRIMARY KEY,
+   Lastname VARCHAR(30),
+   Firstname VARCHAR(30),
+   Middlename VARCHAR(30),
+   Job_Id INT,
+   Manager_id INT,
+   Hiredate DATE,
+   Salary INT,
+   Department_id INT
+);
+
+-- Insert Records
+INSERT INTO Employee VALUES
+(7369,'Smith','Jon','Q',667,7902,'1984-12-17',800,10),
+(7499,'Allen','Kevin','J',670,7698,'1985-02-20',1600,20),
+(7505,'Doyle','Jean','K',671,7839,'1985-04-04',2850,20),
+(7506,'Dennis','Lynn','S',671,7839,'1985-05-15',2750,30),
+(7507,'Baker','Leslie','D',671,7839,'1985-06-10',2200,40),
+(7521,'Wark','Cynthia','D',670,7698,'1985-02-22',1250,10);
+
+-- 1) Create a view for all columns of Employee table
+CREATE VIEW Emp_View AS
+SELECT * FROM Employee;
+
+-- 2) Create a view of lastname, firstname, middlename
+CREATE VIEW Emp_Name_View AS
+SELECT Lastname, Firstname, Middlename
+FROM Employee;
+
+-- 3) Create a view of employees whose lastname starts with S and middlename is Q
+CREATE VIEW Emp_SQ_View AS
+SELECT *
+FROM Employee
+WHERE Lastname LIKE 'S%'
+AND Middlename='Q';
+
+-- 4) Create a view of all employees with salary incremented by 10%
+CREATE VIEW Emp_Salary_View AS
+SELECT Employee_Id, Lastname, Firstname, Salary,
+(Salary + Salary*10/100) AS Increased_Salary
+FROM Employee;
+
+-- 5) Delete view for all columns of Employee
+DROP VIEW Emp_View;

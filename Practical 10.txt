@@ -1,0 +1,75 @@
+Practical 10
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE Employee(
+   employee_name VARCHAR(30) PRIMARY KEY,
+   street VARCHAR(50),
+   city VARCHAR(50)
+);
+
+CREATE TABLE Company(
+   company_name VARCHAR(50) PRIMARY KEY,
+   city VARCHAR(50)
+);
+
+CREATE TABLE Works(
+   employee_name VARCHAR(30),
+   company_name VARCHAR(50),
+   salary INT
+);
+
+CREATE TABLE Manages(
+   employee_name VARCHAR(30),
+   manager_name VARCHAR(30)
+);
+
+-- Insert values into Employee
+INSERT INTO Employee VALUES ('Ramesh','MG Road','Pune');
+INSERT INTO Employee VALUES ('Suresh','FC Road','Mumbai');
+INSERT INTO Employee VALUES ('Mahesh','JM Road','Pune');
+INSERT INTO Employee VALUES ('Anil','Main Road','Nashik');
+
+-- Insert values into Company
+INSERT INTO Company VALUES ('First Bank Corporation','Pune');
+INSERT INTO Company VALUES ('Small Bank Corporation','Mumbai');
+INSERT INTO Company VALUES ('Infosys','Bangalore');
+
+-- Insert values into Works
+INSERT INTO Works VALUES ('Ramesh','First Bank Corporation',40000);
+INSERT INTO Works VALUES ('Suresh','Small Bank Corporation',25000);
+INSERT INTO Works VALUES ('Mahesh','Infosys',50000);
+INSERT INTO Works VALUES ('Anil','First Bank Corporation',35000);
+
+-- Insert values into Manages
+INSERT INTO Manages VALUES ('Ramesh','Rajesh');
+INSERT INTO Manages VALUES ('Suresh','Ganesh');
+INSERT INTO Manages VALUES ('Mahesh','Rajesh');
+
+-- 1) Names, street address and cities of all employees
+SELECT employee_name, street, city
+FROM Employee;
+
+-- 2) Employees who live in Pune
+SELECT employee_name
+FROM Employee
+WHERE city='Pune';
+
+-- 3) Employees who do not work for First Bank Corporation
+SELECT employee_name
+FROM Works
+WHERE company_name <> 'First Bank Corporation';
+
+-- 4) Employees who earn more than every employee of Small Bank Corporation
+SELECT employee_name
+FROM Works
+WHERE salary > ALL
+(SELECT salary FROM Works
+ WHERE company_name='Small Bank Corporation');
+
+-- 5) Find all managers
+SELECT DISTINCT manager_name
+FROM Manages;

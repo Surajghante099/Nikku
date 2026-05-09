@@ -1,0 +1,68 @@
+Practical 17
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create table for students
+CREATE TABLE student_grade(
+   rollno INT PRIMARY KEY,
+   name VARCHAR(50),
+   marks INT
+);
+
+-- Insert minimum 10 students
+INSERT INTO student_grade VALUES
+(1,'Ram',85),
+(2,'Hari',72),
+(3,'Pradeep',91),
+(4,'Deepak',65),
+(5,'Suresh',58),
+(6,'Mahesh',77),
+(7,'Anil',43),
+(8,'Kiran',88),
+(9,'Rohit',69),
+(10,'Vijay',95);
+
+-- Function to calculate Grade
+DELIMITER $$
+
+CREATE FUNCTION GetGrade(m INT)
+RETURNS VARCHAR(5)
+DETERMINISTIC
+BEGIN
+   DECLARE g VARCHAR(5);
+
+   IF m >= 90 THEN
+      SET g='A+';
+   ELSEIF m >= 80 THEN
+      SET g='A';
+   ELSEIF m >= 70 THEN
+      SET g='B';
+   ELSEIF m >= 60 THEN
+      SET g='C';
+   ELSEIF m >= 50 THEN
+      SET g='D';
+   ELSE
+      SET g='F';
+   END IF;
+
+   RETURN g;
+END$$
+
+DELIMITER ;
+
+-- Procedure to display result with grade
+DELIMITER $$
+
+CREATE PROCEDURE ShowGrades()
+BEGIN
+   SELECT rollno, name, marks, GetGrade(marks) AS Grade
+   FROM student_grade;
+END$$
+
+DELIMITER ;
+
+-- Call Procedure
+CALL ShowGrades();

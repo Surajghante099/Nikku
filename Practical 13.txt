@@ -1,0 +1,87 @@
+Practical 13
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create Location table
+CREATE TABLE Location(
+   Location_Id INT PRIMARY KEY,
+   Regional_Group VARCHAR(50)
+);
+
+-- Create Department table
+CREATE TABLE Department(
+   Department_Id INT PRIMARY KEY,
+   Name VARCHAR(50),
+   Location_Id INT
+);
+
+-- Create Job table
+CREATE TABLE Job(
+   Job_Id INT PRIMARY KEY,
+   Function VARCHAR(50)
+);
+
+-- Create Employee table
+CREATE TABLE Employee(
+   Employee_Id INT PRIMARY KEY,
+   Lastname VARCHAR(30),
+   Firstname VARCHAR(30),
+   Middlename VARCHAR(30),
+   Job_Id INT,
+   Manager_id INT,
+   Hiredate DATE,
+   Salary INT,
+   Department_id INT
+);
+
+-- Insert values into Location
+INSERT INTO Location VALUES (1,'North');
+INSERT INTO Location VALUES (2,'South');
+INSERT INTO Location VALUES (3,'West');
+
+-- Insert values into Department
+INSERT INTO Department VALUES (10,'Sales',1);
+INSERT INTO Department VALUES (20,'HR',2);
+INSERT INTO Department VALUES (30,'Production',3);
+
+-- Insert values into Job
+INSERT INTO Job VALUES (667,'Clerk');
+INSERT INTO Job VALUES (670,'Manager');
+INSERT INTO Job VALUES (671,'Analyst');
+
+-- Insert values into Employee
+INSERT INTO Employee VALUES
+(7369,'Smith','Jon','Q',667,7902,'1984-12-17',4000,10),
+(7499,'Allen','Kevin','J',670,7698,'1985-02-20',3500,20),
+(7505,'Doyle','Jean','K',671,7839,'1985-04-04',4200,20),
+(7506,'Dennis','Lynn','S',671,7839,'1985-05-15',3000,30),
+(7507,'Baker','Leslie','D',671,7839,'1985-06-10',4500,10),
+(7521,'Wark','Cynthia','D',670,7698,'1985-02-22',2800,30);
+
+-- 1) List details about Smith
+SELECT *
+FROM Employee
+WHERE Lastname='Smith';
+
+-- 2) Employees whose job id is 671
+SELECT *
+FROM Employee
+WHERE Job_Id=671;
+
+-- 3) Employees earning salary between 3000 and 4500
+SELECT *
+FROM Employee
+WHERE Salary BETWEEN 3000 AND 4500;
+
+-- 4) Employees working in department 10 or 20
+SELECT *
+FROM Employee
+WHERE Department_id IN (10,20);
+
+-- 5) Employees not working in department 10 or 30
+SELECT *
+FROM Employee
+WHERE Department_id NOT IN (10,30);

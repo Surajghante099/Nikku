@@ -1,0 +1,68 @@
+Practical 9
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE Employee(
+   employee_name VARCHAR(30) PRIMARY KEY,
+   street VARCHAR(50),
+   city VARCHAR(50)
+);
+
+CREATE TABLE Company(
+   company_name VARCHAR(30) PRIMARY KEY,
+   city VARCHAR(50)
+);
+
+CREATE TABLE Works(
+   employee_name VARCHAR(30),
+   company_name VARCHAR(30),
+   salary INT
+);
+
+CREATE TABLE Manages(
+   employee_name VARCHAR(30),
+   manager_name VARCHAR(30)
+);
+
+-- Insert values into Employee
+INSERT INTO Employee VALUES ('Ramesh','MG Road','Pune');
+INSERT INTO Employee VALUES ('Suresh','FC Road','Mumbai');
+INSERT INTO Employee VALUES ('Mahesh','Main Road','Nashik');
+
+-- Insert values into Company
+INSERT INTO Company VALUES ('TCS','Pune');
+INSERT INTO Company VALUES ('Infosys','Mumbai');
+INSERT INTO Company VALUES ('Wipro','Bangalore');
+
+-- Insert values into Works
+INSERT INTO Works VALUES ('Ramesh','TCS',30000);
+INSERT INTO Works VALUES ('Suresh','Infosys',45000);
+INSERT INTO Works VALUES ('Mahesh','Wipro',20000);
+
+-- Insert values into Manages
+INSERT INTO Manages VALUES ('Ramesh','Rajesh');
+INSERT INTO Manages VALUES ('Suresh','Ganesh');
+
+-- 1) Count employees company wise where salary > 25000
+SELECT company_name, COUNT(*) AS Total_Employees
+FROM Works
+WHERE salary > 25000
+GROUP BY company_name;
+
+-- 2) Delete column salary from Works
+ALTER TABLE Works
+DROP COLUMN salary;
+
+-- 3) Display structure of manager table
+DESC Manages;
+
+-- 4) Update datatype of employee_name in Manager table
+ALTER TABLE Manages
+MODIFY employee_name VARCHAR(50);
+
+-- 5) Find employees whose salary ranges 25000 to 50000
+SELECT *
+FROM Works
+WHERE salary BETWEEN 25000 AND 50000;

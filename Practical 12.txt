@@ -1,0 +1,43 @@
+Practical 12
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- 1) Create Animal table with auto increment id
+CREATE TABLE Animal(
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   name VARCHAR(30)
+);
+
+-- Insert values into Animal
+INSERT INTO Animal(name) VALUES ('Dog');
+INSERT INTO Animal(name) VALUES ('Cat');
+INSERT INTO Animal(name) VALUES ('Lion');
+
+-- 2) Create Location table with auto increment starting from 100
+CREATE TABLE Location(
+   Location_Id INT AUTO_INCREMENT PRIMARY KEY,
+   Regional_Group VARCHAR(50)
+) AUTO_INCREMENT=100;
+
+-- Insert values into Location
+INSERT INTO Location(Regional_Group) VALUES ('North');
+INSERT INTO Location(Regional_Group) VALUES ('South');
+INSERT INTO Location(Regional_Group) VALUES ('West');
+
+-- 3) Rename Location table to Location_of_india
+RENAME TABLE Location TO Location_of_india;
+
+-- Display table content
+SELECT * FROM Location_of_india;
+
+-- 4) Create view of all location whose location_id = 101
+CREATE VIEW Location_View AS
+SELECT *
+FROM Location_of_india
+WHERE Location_Id = 101;
+
+-- 5) Alter table to add column Location_Name
+ALTER TABLE Location_of_india
+ADD Location_Name VARCHAR(50);

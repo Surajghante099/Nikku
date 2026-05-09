@@ -1,0 +1,57 @@
+Practical 19
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create Employee table
+CREATE TABLE Employee(
+   Employee_Id INT PRIMARY KEY,
+   Lastname VARCHAR(30),
+   Firstname VARCHAR(30),
+   Salary INT
+);
+
+-- Insert values
+INSERT INTO Employee VALUES (101,'Smith','John',12000);
+INSERT INTO Employee VALUES (102,'Allen','Kevin',18000);
+INSERT INTO Employee VALUES (103,'Doyle','Jean',22000);
+INSERT INTO Employee VALUES (104,'Dennis','Lynn',14000);
+INSERT INTO Employee VALUES (105,'Baker','Leslie',25000);
+
+-- Procedure with Cursor
+DELIMITER $$
+
+CREATE PROCEDURE ShowHighSalaryEmp()
+BEGIN
+   DECLARE fname VARCHAR(30);
+   DECLARE lname VARCHAR(30);
+   DECLARE done INT DEFAULT 0;
+
+   DECLARE cur CURSOR FOR
+      SELECT Firstname, Lastname
+      FROM Employee
+      WHERE Salary > 15000;
+
+   DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+   OPEN cur;
+
+   read_loop: LOOP
+      FETCH cur INTO fname, lname;
+
+      IF done = 1 THEN
+         LEAVE read_loop;
+      END IF;
+
+      SELECT fname AS Firstname, lname AS Lastname;
+   END LOOP;
+
+   CLOSE cur;
+END$$
+
+DELIMITER ;
+
+-- Call Procedure
+CALL ShowHighSalaryEmp();

@@ -1,0 +1,88 @@
+Practical 7
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE dept(
+   dno INT PRIMARY KEY,
+   dname VARCHAR(50),
+   mgreno INT
+);
+
+CREATE TABLE emp(
+   eno INT PRIMARY KEY,
+   ename VARCHAR(50),
+   bdate DATE,
+   title VARCHAR(20),
+   salary INT,
+   dno INT,
+   FOREIGN KEY (dno) REFERENCES dept(dno)
+);
+
+CREATE TABLE proj(
+   pno INT PRIMARY KEY,
+   pname VARCHAR(50),
+   budget INT,
+   dno INT,
+   FOREIGN KEY (dno) REFERENCES dept(dno)
+);
+
+CREATE TABLE workson(
+   eno INT,
+   pno INT,
+   responsibility VARCHAR(30),
+   hours INT,
+   FOREIGN KEY (eno) REFERENCES emp(eno),
+   FOREIGN KEY (pno) REFERENCES proj(pno)
+);
+
+-- Insert values into dept
+INSERT INTO dept VALUES (1,'Production',101);
+INSERT INTO dept VALUES (2,'Sales',102);
+INSERT INTO dept VALUES (3,'Finance',103);
+
+-- Insert values into emp
+INSERT INTO emp VALUES (101,'Ramesh','1990-05-10','Manager',50000,1);
+INSERT INTO emp VALUES (102,'Suresh','1992-08-15','Clerk',30000,2);
+INSERT INTO emp VALUES (103,'Mahesh','1994-07-20','Analyst',45000,3);
+
+-- Insert values into proj
+INSERT INTO proj VALUES (11,'Banking',60000,3);
+INSERT INTO proj VALUES (12,'Marketing',40000,2);
+INSERT INTO proj VALUES (13,'Software',80000,1);
+
+-- Insert values into workson
+INSERT INTO workson VALUES (101,11,'Manager',12);
+INSERT INTO workson VALUES (102,12,'Assistant',8);
+INSERT INTO workson VALUES (103,13,'Developer',15);
+
+-- 1) Departments ordered by ascending department name
+SELECT *
+FROM dept
+ORDER BY dname ASC;
+
+-- 2) Employee name, department name, employee title
+SELECT e.ename, d.dname, e.title
+FROM emp e, dept d
+WHERE e.dno=d.dno;
+
+-- 3) Project name, hours worked, project number where hours > 10
+SELECT p.pname, w.hours, p.pno
+FROM proj p, workson w
+WHERE p.pno=w.pno
+AND w.hours > 10;
+
+-- 4) Project name, department name, budget where budget < 50000
+SELECT p.pname, d.dname, p.budget
+FROM proj p, dept d
+WHERE p.dno=d.dno
+AND p.budget < 50000;
+
+-- 5) Responsibility of employee Ramesh working on project Banking
+SELECT w.responsibility
+FROM emp e, proj p, workson w
+WHERE e.eno=w.eno
+AND p.pno=w.pno
+AND e.ename='Ramesh'
+AND p.pname='Banking';

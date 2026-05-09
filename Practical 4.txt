@@ -1,0 +1,63 @@
+Practical 4
+
+
+
+CREATE DATABASE salesperson;
+USE salesperson;
+CREATE TABLE Salesperson (
+    SID INT PRIMARY KEY,
+    Name VARCHAR(20),
+    Age INT,
+    Salary INT
+);
+INSERT INTO Salesperson VALUES
+(1,'Abe',61,140000),
+(2,'Bob',34,44000),
+(5,'Chris',34,40000),
+(7,'Dan',41,52000),
+(8,'Ken',57,115000),
+(11,'Joe',38,38000);
+
+CREATE TABLE Product (
+    PID INT PRIMARY KEY,
+    SID INT,
+    Name VARCHAR(20),
+    City VARCHAR(20),
+    FOREIGN KEY (SID) REFERENCES Salesperson(SID)
+);
+
+INSERT INTO Product VALUES
+(1,1,'Samsonic','pleasant'),
+(2,5,'Panasonic','oaktown'),
+(3,7,'Sony','jackson'),
+(4,8,'Orange','jackson');
+
+-- 1
+SELECT S.Name
+FROM Salesperson S, Product P
+WHERE S.SID=P.SID
+AND P.Name='Sony';
+
+-- 2
+SELECT Name
+FROM Salesperson
+WHERE SID NOT IN
+(SELECT SID FROM Product WHERE Name='Samsonic');
+
+-- 3
+SELECT S.Name
+FROM Salesperson S, Product P
+WHERE S.SID=P.SID
+GROUP BY S.Name
+HAVING COUNT(*)>=2;
+
+-- 4
+SELECT *
+FROM Salesperson
+WHERE Age>40;
+
+-- 5
+SELECT S.SID, S.Name
+FROM Salesperson S, Product P
+WHERE S.SID=P.SID
+AND P.Name='Panasonic';

@@ -1,0 +1,63 @@
+Practical 18
+
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create student table
+CREATE TABLE student(
+   RollNo INT PRIMARY KEY,
+   mark1 INT,
+   mark2 INT,
+   mark3 INT,
+   mark4 INT
+);
+
+-- Insert values
+INSERT INTO student VALUES (1,80,75,90,85);
+INSERT INTO student VALUES (2,70,65,60,75);
+INSERT INTO student VALUES (3,88,92,84,90);
+INSERT INTO student VALUES (4,55,68,72,60);
+INSERT INTO student VALUES (5,95,89,93,91);
+
+-- Procedure to calculate average using Cursor
+DELIMITER $$
+
+CREATE PROCEDURE AvgMarksCursor()
+BEGIN
+   DECLARE rno INT;
+   DECLARE m1 INT;
+   DECLARE m2 INT;
+   DECLARE m3 INT;
+   DECLARE m4 INT;
+   DECLARE avg_marks DECIMAL(10,2);
+   DECLARE done INT DEFAULT 0;
+
+   DECLARE cur CURSOR FOR
+      SELECT RollNo, mark1, mark2, mark3, mark4 FROM student;
+
+   DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+   OPEN cur;
+
+   read_loop: LOOP
+      FETCH cur INTO rno, m1, m2, m3, m4;
+
+      IF done = 1 THEN
+         LEAVE read_loop;
+      END IF;
+
+      SET avg_marks = (m1+m2+m3+m4)/4;
+
+      SELECT rno AS RollNo, avg_marks AS Average_Marks;
+   END LOOP;
+
+   CLOSE cur;
+END$$
+
+DELIMITER ;
+
+-- Call Procedure
+CALL AvgMarksCursor();

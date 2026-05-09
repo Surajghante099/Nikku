@@ -1,0 +1,91 @@
+Practical 8
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE dept(
+   dno INT PRIMARY KEY,
+   dname VARCHAR(50),
+   mgreno INT
+);
+
+CREATE TABLE emp(
+   eno INT PRIMARY KEY,
+   ename VARCHAR(50),
+   bdate DATE,
+   title VARCHAR(20),
+   salary INT,
+   dno INT,
+   FOREIGN KEY (dno) REFERENCES dept(dno)
+);
+
+CREATE TABLE proj(
+   pno INT PRIMARY KEY,
+   pname VARCHAR(50),
+   budget INT,
+   dno INT,
+   FOREIGN KEY (dno) REFERENCES dept(dno)
+);
+
+CREATE TABLE workson(
+   eno INT,
+   pno INT,
+   resp VARCHAR(30),
+   hours INT,
+   FOREIGN KEY (eno) REFERENCES emp(eno),
+   FOREIGN KEY (pno) REFERENCES proj(pno)
+);
+
+-- Insert values into dept
+INSERT INTO dept VALUES (1,'Consulting',101);
+INSERT INTO dept VALUES (2,'Production',102);
+INSERT INTO dept VALUES (3,'Sales',103);
+
+-- Insert values into emp
+INSERT INTO emp VALUES (101,'Ramesh','1990-05-10','Manager',7000,1);
+INSERT INTO emp VALUES (102,'Suresh','1992-08-15','Engineer',5000,2);
+INSERT INTO emp VALUES (103,'Mahesh','1994-07-20','Clerk',3000,3);
+INSERT INTO emp VALUES (104,'Anil','1993-09-12','Analyst',9000,1);
+
+-- Insert values into proj
+INSERT INTO proj VALUES (11,'Banking',150000,2);
+INSERT INTO proj VALUES (12,'Software',80000,1);
+INSERT INTO proj VALUES (13,'Marketing',50000,3);
+
+-- Insert values into workson
+INSERT INTO workson VALUES (101,11,'Manager',120);
+INSERT INTO workson VALUES (102,12,'Developer',90);
+INSERT INTO workson VALUES (103,13,'Assistant',60);
+
+-- 1) Employee numbers and salaries in Consulting dept ordered by descending salary
+SELECT e.eno, e.salary
+FROM emp e, dept d
+WHERE e.dno=d.dno
+AND d.dname='Consulting'
+ORDER BY e.salary DESC;
+
+-- 2) Employee name, project name, title and hours for all workson records
+SELECT e.ename, p.pname, e.title, w.hours
+FROM emp e, proj p, workson w
+WHERE e.eno=w.eno
+AND p.pno=w.pno;
+
+-- 3) Entire employee whose salary between 1000 and 8000
+SELECT *
+FROM emp
+WHERE salary BETWEEN 1000 AND 8000;
+
+-- 4) List entire project names
+SELECT pname
+FROM proj;
+
+-- 5) Employee working on Banking project of Production dept with duration 120 hour
+SELECT e.*
+FROM emp e, proj p, dept d, workson w
+WHERE e.eno=w.eno
+AND p.pno=w.pno
+AND p.dno=d.dno
+AND p.pname='Banking'
+AND d.dname='Production'
+AND w.hours=120;

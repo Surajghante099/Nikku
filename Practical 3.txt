@@ -1,0 +1,64 @@
+Practical 3
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create table Salesperson
+CREATE TABLE Salesperson (
+   SID INT PRIMARY KEY,
+   Name VARCHAR(50),
+   Age INT,
+   City VARCHAR(50)
+);
+
+-- Create table Product
+CREATE TABLE Product (
+   PID INT PRIMARY KEY,
+   SID INT,
+   PName VARCHAR(50),
+   City VARCHAR(50),
+   FOREIGN KEY (SID) REFERENCES Salesperson(SID)
+);
+
+-- Insert records into Salesperson
+INSERT INTO Salesperson VALUES (1,'Ram',35,'Pune');
+INSERT INTO Salesperson VALUES (5,'Hari',45,'Mumbai');
+INSERT INTO Salesperson VALUES (7,'Pradeep',30,'Nashik');
+INSERT INTO Salesperson VALUES (8,'Deepak',38,'Nagpur');
+
+-- Insert records into Product
+INSERT INTO Product VALUES (1,1,'Samsonic','Pleasant');
+INSERT INTO Product VALUES (2,5,'Panasonic','Oaktown');
+INSERT INTO Product VALUES (3,7,'Samsony','Jackson');
+INSERT INTO Product VALUES (4,8,'Orange','Jackson');
+
+-- 1) Find name of all salespeople that have an order with Samsonic
+SELECT S.Name
+FROM Salesperson S, Product P
+WHERE S.SID=P.SID
+AND P.PName='Samsonic';
+
+-- 2) Names of all salespeople that do not have any order with Samsonic
+SELECT Name
+FROM Salesperson
+WHERE SID NOT IN
+(SELECT SID FROM Product WHERE PName='Samsonic');
+
+-- 3) Names of salespeople that have 2 or more orders
+SELECT S.Name
+FROM Salesperson S, Product P
+WHERE S.SID=P.SID
+GROUP BY S.Name
+HAVING COUNT(*)>=2;
+
+-- 4) Display all salesperson with age less than 40
+SELECT * FROM Salesperson
+WHERE Age < 40;
+
+-- 5) Find ID and name of salesperson who is selling Panasonic
+SELECT S.SID, S.Name
+FROM Salesperson S, Product P
+WHERE S.SID=P.SID
+AND P.PName='Panasonic';

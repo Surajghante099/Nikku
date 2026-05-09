@@ -1,0 +1,43 @@
+Practical 15
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- Create account table
+CREATE TABLE account(
+   accno INT PRIMARY KEY,
+   amount INT
+);
+
+-- Insert values
+INSERT INTO account VALUES (101,50);
+INSERT INTO account VALUES (102,80);
+
+-- Create Trigger
+DELIMITER $$
+
+CREATE TRIGGER trg_account_update
+BEFORE UPDATE ON account
+FOR EACH ROW
+BEGIN
+   IF NEW.amount < 0 THEN
+      SET NEW.amount = 0;
+   ELSEIF NEW.amount > 100 THEN
+      SET NEW.amount = 100;
+   END IF;
+END$$
+
+DELIMITER ;
+
+-- Example Update
+UPDATE account
+SET amount = -20
+WHERE accno = 101;
+
+UPDATE account
+SET amount = 150
+WHERE accno = 102;
+
+-- Display Table
+SELECT * FROM account;

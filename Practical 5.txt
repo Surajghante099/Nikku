@@ -1,0 +1,62 @@
+Practical 5
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE Suppliers(
+   sid INT PRIMARY KEY,
+   sname VARCHAR(50),
+   address VARCHAR(60)
+);
+
+CREATE TABLE Parts(
+   pid INT PRIMARY KEY,
+   pname VARCHAR(50),
+   color VARCHAR(20)
+);
+
+CREATE TABLE Catalog(
+   sid INT,
+   pid INT,
+   cost REAL,
+   FOREIGN KEY (sid) REFERENCES Suppliers(sid),
+   FOREIGN KEY (pid) REFERENCES Parts(pid)
+);
+
+INSERT INTO Suppliers VALUES (1,'Sharma','Pune');
+INSERT INTO Suppliers VALUES (2,'Suresh','Mumbai');
+INSERT INTO Suppliers VALUES (3,'Anil','Nashik');
+
+INSERT INTO Parts VALUES (101,'Keyboard','Black');
+INSERT INTO Parts VALUES (102,'Mouse','White');
+INSERT INTO Parts VALUES (103,'Monitor','Black');
+
+INSERT INTO Catalog VALUES (1,101,5000);
+INSERT INTO Catalog VALUES (2,102,800);
+INSERT INTO Catalog VALUES (3,103,12000);
+
+-- 1) Find distinct pnames of all parts
+SELECT DISTINCT pname FROM Parts;
+
+-- 2) Alter datatype of sname as varchar(30)
+ALTER TABLE Suppliers
+MODIFY sname VARCHAR(30);
+
+-- 3) Find supplier supplying Keyboard whose cost is 5000
+SELECT S.sname
+FROM Suppliers S, Parts P, Catalog C
+WHERE S.sid=C.sid
+AND P.pid=C.pid
+AND P.pname='Keyboard'
+AND C.cost=5000;
+
+-- 4) Remove all parts whose name is Mouse
+DELETE FROM Parts
+WHERE pname='Mouse';
+
+-- 5) List suppliers whose name starts with S in descending order
+SELECT *
+FROM Suppliers
+WHERE sname LIKE 'S%'
+ORDER BY sname DESC;

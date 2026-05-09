@@ -1,0 +1,87 @@
+Practical 6
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE dept(
+   deptno INT PRIMARY KEY,
+   dname VARCHAR(50),
+   mgreno INT
+);
+
+CREATE TABLE emp(
+   eno INT PRIMARY KEY,
+   ename VARCHAR(50),
+   bdate DATE,
+   title VARCHAR(20),
+   salary INT,
+   deptno INT,
+   FOREIGN KEY (deptno) REFERENCES dept(deptno)
+);
+
+CREATE TABLE proj(
+   pno INT PRIMARY KEY,
+   pname VARCHAR(50),
+   budget INT,
+   deptno INT,
+   FOREIGN KEY (deptno) REFERENCES dept(deptno)
+);
+
+CREATE TABLE workson(
+   eno INT,
+   pno INT,
+   responsibility VARCHAR(30),
+   hours INT,
+   FOREIGN KEY (eno) REFERENCES emp(eno),
+   FOREIGN KEY (pno) REFERENCES proj(pno)
+);
+
+-- Insert values into dept
+INSERT INTO dept VALUES (1,'Production',101);
+INSERT INTO dept VALUES (2,'Sales',102);
+INSERT INTO dept VALUES (3,'HR',103);
+
+-- Insert values into emp
+INSERT INTO emp VALUES (101,'Ram','1990-01-10','EE',40000,1);
+INSERT INTO emp VALUES (102,'Hari','1992-05-12','SA',38000,2);
+INSERT INTO emp VALUES (103,'Pradeep','1995-08-20','Clerk',25000,3);
+INSERT INTO emp VALUES (104,'Deepak','1993-03-15','EE',36000,1);
+
+-- Insert values into proj
+INSERT INTO proj VALUES (11,'ProjectA',150000,1);
+INSERT INTO proj VALUES (12,'ProjectB',90000,2);
+INSERT INTO proj VALUES (13,'ProjectC',200000,1);
+
+-- Insert values into workson
+INSERT INTO workson VALUES (101,11,'Manager',8);
+INSERT INTO workson VALUES (102,12,'Developer',12);
+INSERT INTO workson VALUES (104,13,'Manager',9);
+
+-- 1) Project number and name with budget > 100000
+SELECT pno, pname
+FROM proj
+WHERE budget > 100000;
+
+-- 2) Works on records where hours < 10 and responsibility = Manager
+SELECT *
+FROM workson
+WHERE hours < 10
+AND responsibility='Manager';
+
+-- 3) Employees (number and name) with title EE or SA and salary > 35000
+SELECT eno, ename
+FROM emp
+WHERE (title='EE' OR title='SA')
+AND salary > 35000;
+
+-- 4) Employee names in department D1 ordered by decreasing salary
+SELECT ename
+FROM emp
+WHERE deptno=1
+ORDER BY salary DESC;
+
+-- 5) List manager number whose department name is Production
+SELECT mgreno
+FROM dept
+WHERE dname='Production';

@@ -1,0 +1,37 @@
+Practical 1
+
+
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+CREATE TABLE STUDENT (
+   Regd_No VARCHAR(10) PRIMARY KEY,
+   Name VARCHAR(50),
+   Branch VARCHAR(20)
+);
+
+INSERT INTO STUDENT VALUES ('0001','Ram','CSE');
+INSERT INTO STUDENT VALUES ('0002','Hari','MECH');
+INSERT INTO STUDENT VALUES ('0003','Pradeep','EEE');
+INSERT INTO STUDENT VALUES ('0004','Deepak','ETC');
+
+-- 1) Show Regd No of Pradeep
+SELECT Regd_No FROM STUDENT
+WHERE Name='Pradeep';
+
+-- 2) Display Name and Branch of Regd No 0002
+SELECT Name, Branch FROM STUDENT
+WHERE Regd_No='0002';
+
+-- 3) Count number of rows in STUDENT table
+SELECT COUNT(*) FROM STUDENT;
+
+-- 4) Add Address column
+ALTER TABLE STUDENT
+ADD Address VARCHAR(100);
+
+-- 5) Change branch of Ram from CSE to ETC
+UPDATE STUDENT
+SET Branch='ETC'
+WHERE Name='Ram';
